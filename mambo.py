@@ -48,8 +48,9 @@ def get_n_r():
 
 def display_result(text):
     """updates the text box with the final output"""
-
-    pass
+    # Temporary just to clear the box and insert the new text
+    result_text.delete(1.0, tk.END)
+    result_text.insert(tk.END, text)
 
 # --- Button Functions ---
 def calc_permutation():
@@ -67,11 +68,9 @@ def calc_combination():
     pass
 
 def generate_pascal():
-
     pass
 
 def calc_binomial():
-
     pass
 
 # --- GUI Setup ---
@@ -80,13 +79,31 @@ root.title("Combinatorics Calculator")
 root.geometry("650x500")
 
 # Input Frame
+input_frame = tk.Frame(root)
+input_frame.pack(pady=20)
 
 # Row 0: N and R
+tk.Label(input_frame, text="N:").grid(row=0, column=0, padx=5)
+entry_n = tk.Entry(input_frame, width=8)
+entry_n.grid(row=0, column=1, padx=5)
 
-# Row 1: Binomial Terms
+tk.Label(input_frame, text="R:").grid(row=0, column=2, padx=5)
+entry_r = tk.Entry(input_frame, width=8)
+entry_r.grid(row=0, column=3, padx=5)
 
 # Button Frame
+button_frame = tk.Frame(root)
+button_frame.pack(pady=10)
+
+tk.Button(button_frame, text="Permutation", command=calc_permutation).grid(row=0, column=0, padx=5)
+tk.Button(button_frame, text="Combination", command=calc_combination).grid(row=0, column=1, padx=5)
 
 # Result Frame
+result_frame = tk.Frame(root)
+result_frame.pack(pady=10, padx=20, fill=tk.BOTH, expand=True)
+
+result_text = tk.Text(result_frame, font=("Courier", 12), height=10)
+result_text.pack(fill=tk.BOTH, expand=True)
+result_text.config(state=tk.DISABLED)
 
 root.mainloop()
