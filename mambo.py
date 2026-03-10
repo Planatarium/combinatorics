@@ -68,7 +68,25 @@ def calc_combination():
     pass
 
 def generate_pascal():
-    pass
+    # cause fhey aitn done 
+    # we force n=5 and write a quick inline combination formula just to test the ui
+    n = 5 
+    
+    rows = []
+    for i in range(n + 1):
+        row = []
+        for j in range(i + 1):
+            temp_combo = calculate_factorial(i) // (calculate_factorial(j) * calculate_factorial(i - j))
+            row.append(str(temp_combo))
+        rows.append("   ".join(row))
+        
+    max_width = len(rows[-1])
+    
+    triangle_text = ""
+    for row_str in rows:
+        triangle_text += row_str.center(max_width) + "\n"
+        
+    display_result(triangle_text)
 
 def calc_binomial():
     pass
@@ -95,8 +113,11 @@ entry_r.grid(row=0, column=3, padx=5)
 button_frame = tk.Frame(root)
 button_frame.pack(pady=10)
 
-tk.Button(button_frame, text="Permutation", command=calc_permutation).grid(row=0, column=0, padx=5)
-tk.Button(button_frame, text="Combination", command=calc_combination).grid(row=0, column=1, padx=5)
+tk.Button(button_frame, text="Permutation", command=calc_permutation).grid(row=0, column=0, padx=5, pady=5)
+tk.Button(button_frame, text="Combination", command=calc_combination).grid(row=0, column=1, padx=5, pady=5)
+# Danke gpt
+tk.Button(button_frame, text="Pascal's Triangle", command=generate_pascal).grid(row=1, column=0, padx=5, pady=5)
+
 
 # Result Frame
 result_frame = tk.Frame(root)
